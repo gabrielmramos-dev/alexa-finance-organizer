@@ -1,0 +1,163 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "finanças pessoais",
+      "intents": [
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        },
+        {
+          "name": "RegistrarGastoIntent",
+          "slots": [
+            {
+              "name": "valor",
+              "type": "AMAZON.NUMBER",
+              "samples": [
+                "vinte e cinco",
+                "quinze",
+                "dez vírgula cinquenta",
+                "trinta reais",
+                "vinte reais",
+                "dez reais"
+              ]
+            },
+            {
+              "name": "categoria",
+              "type": "CATEGORIA_GASTO"
+            }
+          ],
+          "samples": [
+            "eu gastei {valor} em {categoria}",
+            "registra {valor} reais em {categoria}",
+            "gastei {valor} reais em {categoria}"
+          ]
+        },
+        {
+          "name": "RegistrarReceitaIntent",
+          "slots": [
+            {
+              "name": "valor",
+              "type": "AMAZON.NUMBER"
+            }
+          ],
+          "samples": [
+            "registrar ganho de {valor} reais",
+            "recebi {valor} reais"
+          ]
+        },
+        {
+          "name": "ConsultarSaldoIntent",
+          "slots": [],
+          "samples": [
+            "Quanto me sobra",
+            "Quanto eu ainda tenho",
+            "Qual o meu saldo"
+          ]
+        }
+      ],
+      "types": [
+        {
+          "name": "CATEGORIA_GASTO",
+          "values": [
+            {
+              "name": {
+                "value": "educação"
+              }
+            },
+            {
+              "name": {
+                "value": "saúde"
+              }
+            },
+            {
+              "name": {
+                "value": "mercado"
+              }
+            },
+            {
+              "name": {
+                "value": "lazer"
+              }
+            },
+            {
+              "name": {
+                "value": "vestuário"
+              }
+            },
+            {
+              "name": {
+                "value": "transporte"
+              }
+            },
+            {
+              "name": {
+                "value": "alimentação"
+              }
+            },
+            {
+              "name": {
+                "value": "café"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "dialog": {
+      "intents": [
+        {
+          "name": "RegistrarGastoIntent",
+          "confirmationRequired": false,
+          "prompts": {},
+          "slots": [
+            {
+              "name": "valor",
+              "type": "AMAZON.NUMBER",
+              "confirmationRequired": false,
+              "elicitationRequired": true,
+              "prompts": {
+                "elicitation": "Elicit.Slot.47876596242.1231451139346"
+              }
+            },
+            {
+              "name": "categoria",
+              "type": "CATEGORIA_GASTO",
+              "confirmationRequired": false,
+              "elicitationRequired": false,
+              "prompts": {}
+            }
+          ]
+        }
+      ],
+      "delegationStrategy": "ALWAYS"
+    },
+    "prompts": [
+      {
+        "id": "Elicit.Slot.47876596242.1231451139346",
+        "variations": [
+          {
+            "type": "PlainText",
+            "value": "Quanto você gastou?"
+          },
+          {
+            "type": "PlainText",
+            "value": "Qual foi o valor do gasto?"
+          }
+        ]
+      }
+    ]
+  }
+}
